@@ -24,3 +24,4 @@ __repo__/
 
 # Secrets
 .env
+__repo__
