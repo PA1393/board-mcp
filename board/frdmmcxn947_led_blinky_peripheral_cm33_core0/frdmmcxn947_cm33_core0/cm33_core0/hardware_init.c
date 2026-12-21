@@ -23,8 +23,8 @@ void BOARD_InitHardware(void)
     BOARD_BootClockFRO12M(); //Set the tempo/rhythm AKA the chips speed (beats per second) bottom of formula
 
     /* Initialize the systick module. */
-    SysTick_Config(16000000UL); //Sets the blinking speed (Systick Count) -- top of the formula
+    SysTick_Config(5000000UL); //Sets the blinking speed (Systick Count) -- top of the formula
 
-    LED_RED_INIT(LOGIC_LED_OFF); //Set LED pin on street GPIO0 as the output -- start with LED off
+    LED_GREEN_INIT(LOGIC_LED_OFF); //Set LED pin on street GPIO0 as the output -- start with LED off
 }
 /*${function:end}*/
