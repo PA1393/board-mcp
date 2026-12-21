@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+.venv/
+*.pyc
+
+# Embedded build output
+build/
+debug/
+release/
+armgcc/
+*.elf
+*.bin
+*.hex
+*.axf
+*.map
+*.o
+
+# NXP SDK (if it ever ends up here)
+mcuxpresso-sdk/
+__repo__/
+
+# Editor local settings
+.vscode/
+
+# Secrets
+.env
