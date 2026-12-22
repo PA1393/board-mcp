@@ -15,6 +15,7 @@
 void BOARD_InitHardware(void)
 {
     CLOCK_EnableClock(kCLOCK_Gpio0);  //Powers the GPIO0 street (gives the street/neighborhood electricity)
+    CLOCK_EnableClock(kCLOCK_Gpio1);
 
     BOARD_InitPins(); //Gives each pin its "job" 
 
@@ -25,6 +26,8 @@ void BOARD_InitHardware(void)
     /* Initialize the systick module. */
     SysTick_Config(5000000UL); //Sets the blinking speed (Systick Count) -- top of the formula
 
+    LED_BLUE_INIT(LOGIC_LED_OFF);
+    LED_RED_INIT(LOGIC_LED_ON);
     LED_GREEN_INIT(LOGIC_LED_OFF); //Set LED pin on street GPIO0 as the output -- start with LED off
 }
 /*${function:end}*/

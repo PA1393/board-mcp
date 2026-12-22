@@ -23,10 +23,31 @@
 /*******************************************************************************
  * Code
  ******************************************************************************/
+int current_color = 0;   // sticky note: 0 = red is on, 1 = green is on
+
 void SysTick_Handler(void)
 {
-    /* Toggle pin connected to LED */
-    GPIO_PortToggle(BOARD_LED_GPIO, 1u << BOARD_LED_GREEN_GPIO_PIN);
+    if (current_color == 0)      // red is on now
+    {
+        LED_RED_OFF();
+        LED_GREEN_ON();
+        current_color = 1;       // update the note: green is on now
+    }
+
+    else if (current_color == 1)
+    {
+        LED_GREEN_OFF();
+        LED_BLUE_ON();
+        current_color = 2;
+
+
+    }
+    else if (current_color == 2)                         // green is on now
+    {
+        LED_BLUE_OFF();
+        LED_RED_ON();  
+        current_color = 0;       // update the note: red is on now
+    }
 }
 
 /*!
