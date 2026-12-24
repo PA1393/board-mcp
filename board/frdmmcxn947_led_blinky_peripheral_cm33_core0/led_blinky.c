@@ -24,11 +24,15 @@
  * Code
  ******************************************************************************/
 int current_color = 0;   // sticky note: 0 = red is on, 1 = green is on
+int last_button = 1;    // what the last check read (1 = not pressed)
+
 
 void SysTick_Handler(void)
 {
 
-    if (GPIO_PinRead(BOARD_SW2_GPIO, BOARD_SW2_GPIO_PIN) == 0)   // SW2 is pressed
+    int button_now = GPIO_PinRead(BOARD_SW2_GPIO, BOARD_SW2_GPIO_PIN);
+
+    if (last_button == 1 && button_now == 0)   // SW2 is pressed
     {
         if (current_color == 0)      // red is on now
         {
@@ -42,8 +46,6 @@ void SysTick_Handler(void)
             LED_GREEN_OFF();
             LED_BLUE_ON();
             current_color = 2;
-
-
         }
         else if (current_color == 2)                         // green is on now
         {
@@ -53,6 +55,8 @@ void SysTick_Handler(void)
         
         }
     }
+
+    last_button = button_now;
 }
 
 /*!
