@@ -107,6 +107,21 @@ void BOARD_InitPins(void)
                                                      kPORT_UnlockRegister};
     /* PORT0_2 (pin B16) is configured as SWO */
     PORT_SetPinConfig(PORT0, 2U, &port0_2_pinB16_config);
+
+    // SW2 button: street GPIO0, pin 23
+    const port_pin_config_t sw2_config = {
+        kPORT_PullUp,               // reads 1 unless someone presses it
+        kPORT_LowPullResistor,
+        kPORT_FastSlewRate,
+        kPORT_PassiveFilterDisable,
+        kPORT_OpenDrainDisable,
+        kPORT_LowDriveStrength,
+        kPORT_MuxAlt0,              // normal on/off pin
+        kPORT_InputBufferEnable,    // my code is allowed to read it
+        kPORT_InputNormal,
+        kPORT_UnlockRegister
+    };
+    PORT_SetPinConfig(PORT0, 23U, &sw2_config);   // give these settings to pin 23
 }
 /***********************************************************************************************************************
  * EOF
