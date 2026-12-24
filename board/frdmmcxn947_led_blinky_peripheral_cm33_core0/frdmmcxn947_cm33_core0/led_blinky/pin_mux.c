@@ -122,6 +122,23 @@ void BOARD_InitPins(void)
         kPORT_UnlockRegister
     };
     PORT_SetPinConfig(PORT0, 23U, &sw2_config);   // give these settings to pin 23
+    PORT_SetPinConfig(PORT0, 6U, &sw2_config);   // SW3
+        // Pins 8 and 9 on street 1 send text to the laptop
+    CLOCK_EnableClock(kCLOCK_Port1);
+    const port_pin_config_t text_config = {
+        kPORT_PullDisable,
+        kPORT_LowPullResistor,
+        kPORT_FastSlewRate,
+        kPORT_PassiveFilterDisable,
+        kPORT_OpenDrainDisable,
+        kPORT_LowDriveStrength,
+        kPORT_MuxAlt2,              // this pin's job: text
+        kPORT_InputBufferEnable,
+        kPORT_InputNormal,
+        kPORT_UnlockRegister
+    };
+    PORT_SetPinConfig(PORT1, 8U, &text_config);
+    PORT_SetPinConfig(PORT1, 9U, &text_config);
 }
 /***********************************************************************************************************************
  * EOF

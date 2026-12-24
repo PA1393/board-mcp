@@ -23,6 +23,9 @@ void BOARD_InitHardware(void)
 
     BOARD_BootClockFRO12M(); //Set the tempo/rhythm AKA the chips speed (beats per second) bottom of formula
 
+    CLOCK_SetClkDiv(kCLOCK_DivFlexcom4Clk, 1u);   // power the part that sends text
+    BOARD_InitDebugConsole();                     // turn on printing
+    
     /* Initialize the systick module. */
     SysTick_Config(240000UL); //Sets the blinking speed (Systick Count) -- top of the formula
 
