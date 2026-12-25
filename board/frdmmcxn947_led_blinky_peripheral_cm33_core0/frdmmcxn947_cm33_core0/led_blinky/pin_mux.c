@@ -139,6 +139,30 @@ void BOARD_InitPins(void)
     };
     PORT_SetPinConfig(PORT1, 8U, &text_config);
     PORT_SetPinConfig(PORT1, 9U, &text_config);
+
+    /* Sensor data pin (SDA) */
+    const port_pin_config_t sensor_data_config = {
+        .pullSelect          = kPORT_PullUp,
+        .pullValueSelect     = kPORT_HighPullResistor,
+        .slewRate            = kPORT_FastSlewRate,
+        .passiveFilterEnable = kPORT_PassiveFilterDisable,
+        .openDrainEnable     = kPORT_OpenDrainDisable,
+        .driveStrength       = kPORT_LowDriveStrength,
+        .mux                 = kPORT_MuxAlt10,   /* job 10 = talk to the sensor */
+        .inputBuffer         = kPORT_InputBufferEnable,
+        .invertInput         = kPORT_InputNormal,
+        .lockRegister        = kPORT_UnlockRegister};
+    PORT_SetPinConfig(PORT1, 16U, &sensor_data_config);
+
+    /* Sensor clock pin (SCL): same settings, different pull-up strength */
+    port_pin_config_t sensor_clock_config = sensor_data_config;
+    sensor_clock_config.pullValueSelect   = kPORT_LowPullResistor;
+    PORT_SetPinConfig(PORT1, 17U, &sensor_clock_config);
+
+    /* Helper pin (PUR): same settings, no pull-up of its own */
+    port_pin_config_t sensor_helper_config = sensor_clock_config;
+    sensor_helper_config.pullSelect        = kPORT_PullDisable;
+    PORT_SetPinConfig(PORT1, 11U, &sensor_helper_config);
 }
 /***********************************************************************************************************************
  * EOF
